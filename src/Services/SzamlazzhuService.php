@@ -142,6 +142,10 @@ class SzamlazzhuService
                 $item->setNetPrice($netTotal);
                 $item->setVatAmount($vatAmount);
                 $item->setGrossAmount($grossTotal);
+                // tételmegjegyzés, pl. a webshop soronkénti termékmezői („Felirat a tortára: …”)
+                if (!empty($itemData['comment'])) {
+                    $item->setComment(mb_substr((string) $itemData['comment'], 0, 255));
+                }
                 $invoice->addItem($item);
             }
 
